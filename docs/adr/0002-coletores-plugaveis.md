@@ -45,8 +45,12 @@ sem que cada um reimplemente rate limit, retry e User-Agent.
 ## Consequências
 
 - Adicionar fonte não mexe em pipeline, banco nem API.
-- O teste de contrato (#14) pode percorrer o `registro_padrao()` e validar todo
-  coletor do mesmo jeito.
+- O teste de contrato (#14, `tests/unit/test_contrato_coletores.py`) percorre o
+  `registro_padrao()` e valida todo coletor do mesmo jeito: nome, intervalo e, com as
+  respostas salvas em `tests/fixtures/<nome>/` (um `rotas.json` liga cada URL a um
+  arquivo), `coletar()` devolvendo `VagaColetada` com `url`, `titulo`, `fonte` e
+  `tipo` válidos. Coletor registrado sem fixture faz o teste falhar dizendo o que
+  criar. URL sem fixture responde 404, então o teste nunca sai para a rede.
 - O rate limit vale por instância do `ClienteHttp`. Como o worker é um processo só
   (ADR-0004), basta cada coletor usar o seu cliente. Se um dia houver vários workers
   (Celery), o limite terá que ir para um lugar compartilhado (Redis).
