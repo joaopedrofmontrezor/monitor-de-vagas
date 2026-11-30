@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 
-from app.api.routes import health, vagas
+from app.api.erros import erro_de_validacao
+from app.api.routes import auth, health, vagas
 
 app = FastAPI(
     title="Monitor de Vagas",
@@ -8,5 +10,8 @@ app = FastAPI(
     version="0.1.0",
 )
 
+app.add_exception_handler(RequestValidationError, erro_de_validacao)
+
 app.include_router(health.router)
+app.include_router(auth.router)
 app.include_router(vagas.router)

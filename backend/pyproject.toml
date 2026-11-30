@@ -7,8 +7,8 @@ name = "monitor-de-vagas-backend"
 version = "0.1.0"
 description = "API e worker do Monitor de Vagas"
 requires-python = ">=3.12"
-# Só entra aqui o que a stack decidida já usa na Sprint 1, para ninguém
-# precisar mexer neste arquivo nos PRs de feature (menos conflito de merge).
+# Só entra aqui o que a stack decidida usa. A Sprint 1 trouxe tudo de uma vez;
+# na Sprint 2 só a #18 (auth) acrescenta argon2-cffi e pyjwt.
 dependencies = [
     "fastapi>=0.165,<1",
     "uvicorn[standard]>=0.54",
@@ -20,6 +20,9 @@ dependencies = [
     "alembic>=1.16",
     # 3.x: a 4.0 muda toda a API e ainda não é estável. Usado na issue #4.
     "apscheduler>=3.11,<4",
+    # Hash de senha (argon2id) e token de sessão (JWT). Usados na issue #18.
+    "argon2-cffi>=25.1",
+    "pyjwt>=2.10",
 ]
 
 [project.optional-dependencies]
