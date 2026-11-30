@@ -8,7 +8,7 @@ from app.models.base import Base
 
 class Vaga(Base):
     __tablename__ = "vagas"
-    __table_args__ = (CheckConstraint("tipo IN ('estagio', 'edital')", name="tipo"),)
+    __table_args__ = (CheckConstraint("tipo IN ('estagio', 'junior', 'edital')", name="tipo"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     fonte: Mapped[str] = mapped_column(String(50))

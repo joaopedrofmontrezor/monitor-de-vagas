@@ -106,6 +106,13 @@ def test_divide_em_lotes(sessao, monkeypatch):
     assert total_de_vagas(sessao) == 5
 
 
+def test_banco_aceita_vaga_junior(sessao):
+    resultado = VagaRepository(sessao).salvar_novas([nova_vaga(tipo="junior")])
+
+    assert resultado.novas == 1
+    assert sessao.scalar(select(Vaga.tipo)) == "junior"
+
+
 def test_banco_recusa_tipo_fora_da_lista(sessao):
     with pytest.raises(IntegrityError, match="ck_vagas_tipo"):
         VagaRepository(sessao).salvar_novas([nova_vaga(tipo="clt")])

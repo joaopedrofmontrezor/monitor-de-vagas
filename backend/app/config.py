@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     coleta_intervalo_horas: int | None = None
 
     greenhouse_empresas: str = ""
+    greenhouse_incluir_junior: bool = False
 
 
 @lru_cache

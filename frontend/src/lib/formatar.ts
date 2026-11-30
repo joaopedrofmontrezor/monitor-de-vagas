@@ -15,3 +15,12 @@ export function formatarTotal(total: number): string {
   if (total === 1) return "1 vaga encontrada";
   return `${total.toLocaleString("pt-BR")} vagas encontradas`;
 }
+
+const ROTULOS_DE_TIPO: Record<string, string> = {
+  junior: "Júnior",
+  edital: "Edital",
+};
+
+export function rotuloDoTipo(tipo: string): string | null {
+  return ROTULOS_DE_TIPO[tipo] ?? null;
+}

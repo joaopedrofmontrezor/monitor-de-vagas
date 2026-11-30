@@ -16,6 +16,13 @@ describe("VagaCard", () => {
     expect(screen.getByText("São Paulo - SP")).toBeInTheDocument();
     expect(screen.getByText("Publicada em 10/11/2026")).toBeInTheDocument();
     expect(screen.queryByText("Remoto")).not.toBeInTheDocument();
+    expect(screen.queryByText("Júnior")).not.toBeInTheDocument();
+  });
+
+  it("mostra o selo quando a vaga não é de estágio", () => {
+    render(<VagaCard vaga={criarVaga({ tipo: "junior" })} />);
+
+    expect(screen.getByText("Júnior")).toBeInTheDocument();
   });
 
   it("mostra o selo de remoto e cai para a data da coleta", () => {

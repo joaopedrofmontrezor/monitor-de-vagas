@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatarData, formatarTotal } from "@/lib/formatar";
+import { formatarData, formatarTotal, rotuloDoTipo } from "@/lib/formatar";
 
 describe("formatarData", () => {
   it("formata no fuso de São Paulo", () => {
@@ -19,5 +19,14 @@ describe("formatarTotal", () => {
     expect(formatarTotal(1)).toBe("1 vaga encontrada");
     expect(formatarTotal(0)).toBe("0 vagas encontradas");
     expect(formatarTotal(1437)).toBe("1.437 vagas encontradas");
+  });
+});
+
+describe("rotuloDoTipo", () => {
+  it("só rotula o que não é estágio", () => {
+    expect(rotuloDoTipo("estagio")).toBeNull();
+    expect(rotuloDoTipo("junior")).toBe("Júnior");
+    expect(rotuloDoTipo("edital")).toBe("Edital");
+    expect(rotuloDoTipo("outro")).toBeNull();
   });
 });
