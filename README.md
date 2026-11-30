@@ -4,10 +4,11 @@ Monitor automático de vagas de estágio: coleta vagas de fontes públicas em ho
 agendados, guarda sem duplicatas, cruza com o perfil de cada usuário e avisa por
 Telegram e e-mail. Um painel mostra quantas vagas chegam por dia e por área.
 
-> **Status:** em construção (Sprint 1 de 2). Hoje sobem o banco, a API com `/health` e
-> `GET /vagas` (lista com filtros e paginação) e o processo `worker`, que agenda a coleta
-> e grava cada execução em `execucoes_coleta`, e o front em Next.js com a página `/vagas`
-> (busca, filtros e paginação). Alertas, login e painel chegam nas próximas issues.
+> **Status:** em construção (Sprint 2 de 2). Hoje sobem o banco, a API (`/health`,
+> `GET /vagas` com filtros e paginação, cadastro e login em `/auth`), o processo
+> `worker`, que agenda a coleta e grava cada execução em `execucoes_coleta`, e o front
+> em Next.js com a página `/vagas` (busca, filtros e paginação). Perfil, alertas e
+> painel chegam nas próximas issues.
 
 ## Como funciona
 
@@ -29,6 +30,14 @@ worker (agendado) → coletores → normalização → dedup → banco (Postgres
 | Infra | Docker Compose, GitHub Actions |
 
 As decisões de arquitetura estão em [`docs/adr/`](docs/adr/).
+
+### Login
+
+A conta é criada em `POST /auth/cadastro` e o login (`POST /auth/login`) devolve um
+cookie `sessao` **httpOnly** com um JWT assinado; rotas protegidas respondem 401 sem
+ele. A senha é guardada só como hash argon2 e nunca volta em resposta nem em log.
+Detalhes e motivos no [ADR-0006](docs/adr/0006-autenticacao.md). Fora do ambiente
+local, a variável `JWT_SEGREDO` é obrigatória (veja o `.env.example`).
 
 ## Como rodar localmente
 

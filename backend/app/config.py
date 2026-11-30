@@ -14,6 +14,9 @@ class Settings(BaseSettings):
 
     telegram_bot_token: str = ""
 
+    jwt_segredo: str = ""
+    sessao_horas: int = 24
+
     coleta_intervalo_horas: int | None = None
 
     greenhouse_empresas: str = ""
