@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
-TIPOS_VAGA = ("estagio", "edital")
+TIPOS_VAGA = ("estagio", "junior", "edital")
 
 
 @dataclass(frozen=True)

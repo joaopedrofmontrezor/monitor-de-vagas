@@ -24,6 +24,11 @@ def test_vaga_coletada_tem_padroes_do_mvp():
     assert vaga.empresa is None and vaga.cidade is None and vaga.publicada_em is None
 
 
+@pytest.mark.parametrize("tipo", ["estagio", "junior", "edital"])
+def test_vaga_coletada_aceita_os_tipos_do_produto(tipo):
+    assert VagaColetada(fonte="f", url="https://x.com/1", titulo="t", tipo=tipo).tipo == tipo
+
+
 def test_vaga_coletada_e_imutavel():
     vaga = VagaColetada(fonte="f", url="https://x.com/1", titulo="t")
 
