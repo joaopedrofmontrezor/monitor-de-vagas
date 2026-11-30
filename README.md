@@ -81,7 +81,8 @@ docker compose up -d --build
 A primeira vez demora alguns minutos (baixa as imagens e instala as dependências).
 Depois confira:
 
-- <http://localhost:3000/vagas> é o site (lista de vagas com busca e filtros)
+- <http://localhost:3000/vagas> é o site (lista de vagas com busca e filtros);
+  <http://localhost:3000/cadastro> cria a conta e <http://localhost:3000/login> entra
 - <http://localhost:8000/health> deve mostrar `{"status":"ok","banco":"ok"}`
 - <http://localhost:8000/docs> mostra a documentação interativa da API
 

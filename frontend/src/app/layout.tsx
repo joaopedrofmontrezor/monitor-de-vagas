@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
+
+import { COOKIE_SESSAO } from "@/lib/sessao";
 
 import "./globals.css";
 
@@ -9,7 +12,9 @@ export const metadata: Metadata = {
   description: "Vagas de estágio coletadas de fontes públicas, sem duplicatas.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const logado = (await cookies()).has(COOKIE_SESSAO);
+
   return (
     <html lang="pt-BR">
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
@@ -18,10 +23,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/" className="font-semibold text-emerald-800">
               Monitor de Vagas
             </Link>
-            <nav className="text-sm">
+            <nav className="flex gap-4 text-sm">
               <Link href="/vagas" className="text-slate-700 hover:underline">
                 Vagas
               </Link>
+              {logado ? (
+                <Link href="/perfil" className="text-slate-700 hover:underline">
+                  Perfil
+                </Link>
+              ) : (
+                <Link href="/login" className="font-medium text-emerald-700 hover:underline">
+                  Entrar
+                </Link>
+              )}
             </nav>
           </div>
         </header>
