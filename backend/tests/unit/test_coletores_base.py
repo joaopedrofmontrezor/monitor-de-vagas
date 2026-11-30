@@ -2,6 +2,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
+from app.coletores import registry
 from app.coletores.base import VagaColetada
 from app.coletores.registry import INTERVALO_MINIMO_HORAS, RegistroColetores, registro_padrao
 
@@ -93,5 +94,12 @@ def test_coletor_falso_cumpre_o_protocolo():
     assert all(isinstance(v, VagaColetada) for v in vagas)
 
 
-def test_registro_padrao_tem_o_coletor_do_greenhouse():
-    assert registro_padrao().nomes() == ["greenhouse"]
+def test_registro_padrao_tem_as_duas_fontes():
+    assert registro_padrao().nomes() == ["github", "greenhouse"]
+
+
+@pytest.mark.parametrize("incluir", [False, True])
+def test_registro_padrao_repassa_a_opcao_de_junior_ao_greenhouse(monkeypatch, incluir):
+    monkeypatch.setattr(registry.settings, "greenhouse_incluir_junior", incluir)
+
+    assert registro_padrao().obter("greenhouse").incluir_junior is incluir

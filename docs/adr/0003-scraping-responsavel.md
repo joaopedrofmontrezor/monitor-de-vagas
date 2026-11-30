@@ -41,10 +41,29 @@ no robots.txt e proíbe nos termos.
      404 = vaga saiu do ar, é ignorada; outro erro mantém a vaga sem descrição.
    - Token que responde 404 (empresa trocou o nome, como `wellhub` → `gympass`) vira
      erro em `execucoes_coleta.erro`, sem parar as outras empresas.
-2. **Fonte B (#13): repositórios de vagas do GitHub**, via
-   `GET https://api.github.com/repos/{dono}/{repo}/issues?labels=...&state=open`,
-   filtrando pela label de estágio de cada repositório (`Estágio` no frontendbr,
-   `Estagiário` no backend-br).
+2. **Fonte B (#13): repositórios de vagas do GitHub** (`app/coletores/github.py`,
+   `nome="github"`, a cada 6 h), via
+   `GET https://api.github.com/repos/{dono}/{repo}/issues?state=open&labels=...&per_page=100`,
+   uma chamada por label: `Estágio` e `Júnior` no frontendbr, `Estagiário` e `Júnior`
+   no backend-br (nomes da taxonomia do backend-br, conferidos em 30/11). São 4
+   requisições a cada 6 h, longe do limite de 60/h sem token.
+   - **O título manda, a label só desempata.** O nível vem primeiro do título
+     (`estágio`/`intern` → estágio; `júnior`/`jr` → júnior; `pleno`, `sênior`, `lead`...
+     → descartada). Só quando o título não diz o nível é que a label conta, e label
+     de nível acima (Pleno, Sênior, Especialista) junto com a de estágio descarta a
+     vaga (vimos issue com "Estágio" e "Sênior" ao mesmo tempo).
+   - Título no formato da comunidade, `[Local] Cargo na Empresa`: o que está entre
+     colchetes vira o local (a normalização trata "Remoto", "Híbrido/Curitiba"...), e
+     a empresa sai de um ` na `, ` no ` ou ` @ ` no fim, só se começar com maiúscula
+     e tiver até 5 palavras; senão fica vazia. Heurística: "Estágio na Área de Dados"
+     sairia com empresa "Área de Dados".
+   - Pull requests (a API de issues também os devolve) são ignorados; a mesma issue
+     com as duas labels entra uma vez. O autor da issue não é lido.
+   - Só a primeira página (100 issues por label). Paginação fica como próximo passo.
+   - Limite (403/429) ou repositório 404 viram erro em `execucoes_coleta.erro` via
+     `ColetaParcial`, sem perder o que as outras labels trouxeram.
+   - A dedup entre fontes funciona pela `chave_conteudo`: a mesma vaga do BTG no
+     Greenhouse e numa issue entra uma vez só (teste de integração).
 3. As duas são API. O BeautifulSoup continua no projeto para limpar o HTML das
    descrições (o Greenhouse manda HTML). Coletor de HTML com Playwright (Nube, por
    exemplo) fica para depois do MVP, e só depois de ler os termos.
@@ -68,6 +87,11 @@ no robots.txt e proíbe nos termos.
   volume coletado em `docs/metricas.md`. Se a demo de sexta ficar sem vaga de
   estágio, o filtro de título vira configurável e a demo roda com "júnior" incluso,
   dizendo isso abertamente.
+  **Aplicada na rodada 4 (30/11)**, porque a primeira coleta trouxe só 25 estágios em
+  36 empresas: as vagas ganharam o tipo `junior` (ao lado de `estagio` e `edital`,
+  com migration), o site mostra o selo "Júnior" e o perfil escolhe o tipo, então
+  ninguém recebe vaga júnior achando que é estágio. A fonte B traz júnior por padrão;
+  no Greenhouse é opcional (`GREENHOUSE_INCLUIR_JUNIOR=true`, desligado por padrão).
 - Locais vêm em formatos bem diferentes nas fontes. Os exemplos reais
   ("Osasco, Sao Paulo, Brazil", "Híbrido em São Paulo/SP", "Curitiba | On-site",
   "Remote in Buenos Aires") viraram os casos de teste da #7, em

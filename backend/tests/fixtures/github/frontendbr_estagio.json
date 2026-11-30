@@ -1,0 +1,247 @@
+[
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8601",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8601/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8601/comments",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8601",
+    "id": 3000008601,
+    "number": 8601,
+    "title": "[Remoto] Estágio em Front-end (React) na Acme Tecnologia",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Estágio",
+        "color": "90F4CA",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Júnior",
+        "color": "72D6AD",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 102,
+        "name": "Remoto",
+        "color": "64379F",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-20T13:02:11Z",
+    "updated_at": "2026-11-20T13:02:11Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "## Nossa empresa\n\nSomos uma startup de educação.\n\n## Descrição da vaga\n\nVocê vai trabalhar com **React** e TypeScript.\n\n## Como se candidatar\n\nPor favor envie um email para vagas@exemplo.com com seu CV anexado.",
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8598",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8598/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8598/comments",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8598",
+    "id": 3000008598,
+    "number": 8598,
+    "title": "[São Paulo, Brasil] Estagiário(a) de Threat Intelligence na BTG Pactual",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Estágio",
+        "color": "90F4CA",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "São Paulo",
+        "color": "ededed",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-18T10:00:00Z",
+    "updated_at": "2026-11-18T10:00:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "Vaga também publicada no site de carreiras.\n\nRequisitos: Python, redes e vontade de aprender.",
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8596",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8596/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8596/comments",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8596",
+    "id": 3000008596,
+    "number": 8596,
+    "title": "[Híbrido] Developer Full Stack Python AI/LLM - Convolut",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Estágio",
+        "color": "90F4CA",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Híbrido",
+        "color": "AD79E9",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 102,
+        "name": "PJ",
+        "color": "cdeadc",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 103,
+        "name": "Sênior",
+        "color": "359B75",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-15T09:30:00Z",
+    "updated_at": "2026-11-15T09:30:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "Experiência de 5 anos com Python.",
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8590",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8590/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8590/comments",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8590",
+    "id": 3000008590,
+    "number": 8590,
+    "title": "[Remoto] Desenvolvedor Front-end Sênior na Beta",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Estágio",
+        "color": "90F4CA",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Sênior",
+        "color": "359B75",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 102,
+        "name": "Remoto",
+        "color": "64379F",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-10T18:45:00Z",
+    "updated_at": "2026-11-10T18:45:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "Vaga para sênior.",
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8605",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8605/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8605/comments",
+    "html_url": "https://github.com/frontendbr/vagas/pull/8605",
+    "id": 3000008605,
+    "number": 8605,
+    "title": "Adiciona vaga pelo formulário",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Estágio",
+        "color": "90F4CA",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-21T08:00:00Z",
+    "updated_at": "2026-11-21T08:00:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "PR de teste.",
+    "state_reason": null,
+    "pull_request": {
+      "url": "https://api.github.com/repos/frontendbr/vagas/pulls/8605",
+      "html_url": "https://github.com/frontendbr/vagas/pull/8605"
+    }
+  }
+]
