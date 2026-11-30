@@ -149,6 +149,23 @@ def test_ultima_execucao_devolve_o_inicio_mais_recente(sessao):
     assert ultima_execucao(sessao, "outro") is None
 
 
+def test_ultima_execucao_ignora_coleta_interrompida(sessao):
+    relogio = Relogio()
+    executar_coletor(ColetorFalso(), sessao, agora=relogio)
+    terminada = execucoes(sessao)[-1].inicio
+    sessao.add(ExecucaoColeta(coletor="falso", inicio=relogio()))
+    sessao.commit()
+
+    assert ultima_execucao(sessao, "falso") == terminada
+
+
+def test_ultima_execucao_e_none_se_so_houve_coleta_interrompida(sessao):
+    sessao.add(ExecucaoColeta(coletor="falso", inicio=Relogio()()))
+    sessao.commit()
+
+    assert ultima_execucao(sessao, "falso") is None
+
+
 def test_make_coletar_grava_no_banco(sessao, capsys):
     registro = RegistroColetores()
     registro.registrar(ColetorFalso(vagas=[vaga(1), vaga(2)]))

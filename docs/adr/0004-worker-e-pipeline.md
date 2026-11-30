@@ -23,9 +23,12 @@ requisições às fontes e furando o rate limit.
    `COLETA_INTERVALO_HORAS` sobrescreve o intervalo de todos; valor abaixo de 6 é
    recusado na hora de subir o worker.
 3. **Reinício não fura o intervalo.** Ao subir, o worker lê o `inicio` da última
-   linha de `execucoes_coleta` de cada coletor e agenda a próxima para
-   `última + intervalo` (ou agora, se nunca rodou ou se já passou). Assim, um
-   `docker compose restart` não dispara uma coleta nova a cada vez.
+   execução **terminada** (`fim` preenchido) de cada coletor em `execucoes_coleta` e
+   agenda a próxima para `última + intervalo` (ou agora, se nunca rodou ou se já
+   passou). Assim, um `docker compose restart` não dispara uma coleta nova a cada
+   vez. Uma coleta interrompida no meio (restart durante a coleta) fica com `fim`
+   vazio, não gravou nenhuma vaga e por isso não conta: o worker coleta de novo ao
+   subir (correção de 30/11, achada no teste de restart da rodada 3).
 4. **Pipeline em `app/services/pipeline.py`**, uma função por etapa:
    - `para_vaga()` converte `VagaColetada` → `Vaga`: `limpar_titulo`,
      `normalizar_cidade`, `limpar_html` na descrição, `detectar_remoto` (cidade e

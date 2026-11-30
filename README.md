@@ -154,11 +154,14 @@ Se o PowerShell bloquear o `Activate.ps1`, libere scripts só para o seu usuári
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-### 6. Desenvolver o front fora do Docker (opcional)
+### 6. Desenvolver o front: sempre fora do Docker
 
-O serviço `frontend` do compose serve para ver tudo junto. Para mexer no front, o
-`npm run dev` direto no Windows recarrega mais rápido. Precisa do
-[Node.js 24](https://nodejs.org/) e da API no ar (`docker compose up -d db api`).
+O serviço `frontend` do compose serve só para ver tudo junto. **Dentro do Docker o
+front não recarrega sozinho** quando você salva um arquivo (o Next 16 usa Turbopack,
+que não percebe as mudanças dos arquivos montados do Windows) e cada página leva de
+10 a 60 s para compilar. Para mexer no front, rode o `npm run dev` direto no Windows,
+como a documentação do Next recomenda. Precisa do [Node.js 24.15+](https://nodejs.org/)
+e da API no ar (`docker compose up -d db api`).
 
 ```powershell
 cd frontend

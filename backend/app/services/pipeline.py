@@ -130,7 +130,9 @@ def executar_todos(
 
 
 def ultima_execucao(sessao: Session, coletor: str) -> datetime | None:
-    consulta = select(func.max(ExecucaoColeta.inicio)).where(ExecucaoColeta.coletor == coletor)
+    consulta = select(func.max(ExecucaoColeta.inicio)).where(
+        ExecucaoColeta.coletor == coletor, ExecucaoColeta.fim.is_not(None)
+    )
     return sessao.scalar(consulta)
 
 
