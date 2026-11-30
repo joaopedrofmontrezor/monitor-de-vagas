@@ -1,0 +1,97 @@
+[
+  {
+    "url": "https://api.github.com/repos/backend-br/vagas/issues/14105",
+    "repository_url": "https://api.github.com/repos/backend-br/vagas",
+    "labels_url": "https://api.github.com/repos/backend-br/vagas/issues/14105/labels{/name}",
+    "comments_url": "https://api.github.com/repos/backend-br/vagas/issues/14105/comments",
+    "html_url": "https://github.com/backend-br/vagas/issues/14105",
+    "id": 3000014105,
+    "number": 14105,
+    "title": "[Híbrido / Belo Horizonte] Pessoa Desenvolvedora Back-end Jr no Banco Épsilon",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Júnior",
+        "color": "72D6AD",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Híbrido",
+        "color": "AD79E9",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-22T12:00:00Z",
+    "updated_at": "2026-11-22T12:00:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "Java, Spring e mensageria.",
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/backend-br/vagas/issues/14090",
+    "repository_url": "https://api.github.com/repos/backend-br/vagas",
+    "labels_url": "https://api.github.com/repos/backend-br/vagas/issues/14090/labels{/name}",
+    "comments_url": "https://api.github.com/repos/backend-br/vagas/issues/14090/comments",
+    "html_url": "https://github.com/backend-br/vagas/issues/14090",
+    "id": 3000014090,
+    "number": 14090,
+    "title": "[Remoto] Desenvolvedor Java",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Júnior",
+        "color": "72D6AD",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Pleno",
+        "color": "54B890",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 102,
+        "name": "Remoto",
+        "color": "64379F",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-12T12:00:00Z",
+    "updated_at": "2026-11-12T12:00:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "Faixa júnior a pleno.",
+    "state_reason": null
+  }
+]

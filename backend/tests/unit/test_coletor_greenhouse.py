@@ -9,11 +9,11 @@ from app.coletores.base import ColetaParcial
 from app.coletores.greenhouse import (
     EMPRESAS_PADRAO,
     ColetorGreenhouse,
-    e_estagio,
     e_no_brasil,
     empresas_configuradas,
 )
 from app.coletores.http import USER_AGENT, ClienteHttp
+from app.coletores.niveis import e_estagio
 from app.coletores.registry import RegistroColetores
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "greenhouse"
@@ -235,3 +235,42 @@ def test_coletor_cumpre_as_regras_do_registro():
     registro.registrar(ColetorGreenhouse())
 
     assert registro.obter("greenhouse").intervalo_horas == 6
+
+
+def test_junior_so_entra_quando_ligado():
+    lista = {
+        "jobs": [
+            {
+                "id": 1,
+                "title": "Desenvolvedor Júnior",
+                "absolute_url": "https://x.com/1",
+                "location": {"name": "São Paulo, Brazil"},
+            },
+            {
+                "id": 2,
+                "title": "Estágio em Dados",
+                "absolute_url": "https://x.com/2",
+                "location": {"name": "São Paulo, Brazil"},
+            },
+        ]
+    }
+
+    def api(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/jobs"):
+            return httpx.Response(200, json=lista)
+        id_vaga = int(request.url.path.rsplit("/", 1)[1])
+        return httpx.Response(200, json=lista["jobs"][id_vaga - 1])
+
+    def criar_cliente() -> ClienteHttp:
+        return ClienteHttp(transport=httpx.MockTransport(api), dormir=lambda _: None)
+
+    so_estagio = ColetorGreenhouse({"acme": "Acme"}, criar_cliente=criar_cliente).coletar()
+    com_junior = ColetorGreenhouse(
+        {"acme": "Acme"}, criar_cliente=criar_cliente, incluir_junior=True
+    ).coletar()
+
+    assert [(v.titulo, v.tipo) for v in so_estagio] == [("Estágio em Dados", "estagio")]
+    assert sorted((v.titulo, v.tipo) for v in com_junior) == [
+        ("Desenvolvedor Júnior", "junior"),
+        ("Estágio em Dados", "estagio"),
+    ]

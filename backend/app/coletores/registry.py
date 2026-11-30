@@ -1,6 +1,7 @@
 import re
 
 from app.coletores.base import Coletor
+from app.coletores.github import ColetorGitHub
 from app.coletores.greenhouse import ColetorGreenhouse, empresas_configuradas
 from app.config import settings
 
@@ -48,5 +49,11 @@ class RegistroColetores:
 
 def registro_padrao() -> RegistroColetores:
     registro = RegistroColetores()
-    registro.registrar(ColetorGreenhouse(empresas_configuradas(settings.greenhouse_empresas)))
+    registro.registrar(
+        ColetorGreenhouse(
+            empresas_configuradas(settings.greenhouse_empresas),
+            incluir_junior=settings.greenhouse_incluir_junior,
+        )
+    )
+    registro.registrar(ColetorGitHub())
     return registro

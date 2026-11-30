@@ -1,0 +1,104 @@
+[
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8603",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8603/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8603/comments",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8603",
+    "id": 3000008603,
+    "number": 8603,
+    "title": "[Remoto] Desenvolvedora Front-end Júnior na Gama Software",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Júnior",
+        "color": "72D6AD",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Remoto",
+        "color": "64379F",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 102,
+        "name": "CLT",
+        "color": "adeada",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-21T11:20:00Z",
+    "updated_at": "2026-11-21T11:20:00Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "Stack: Vue.js, Node.js e testes com Vitest.",
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/frontendbr/vagas/issues/8601",
+    "repository_url": "https://api.github.com/repos/frontendbr/vagas",
+    "labels_url": "https://api.github.com/repos/frontendbr/vagas/issues/8601/labels{/name}",
+    "comments_url": "https://api.github.com/repos/frontendbr/vagas/issues/8601/comments",
+    "html_url": "https://github.com/frontendbr/vagas/issues/8601",
+    "id": 3000008601,
+    "number": 8601,
+    "title": "[Remoto] Estágio em Front-end (React) na Acme Tecnologia",
+    "user": {
+      "login": "pessoa-exemplo",
+      "id": 1,
+      "type": "User",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 100,
+        "name": "Estágio",
+        "color": "90F4CA",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 101,
+        "name": "Júnior",
+        "color": "72D6AD",
+        "default": false,
+        "description": ""
+      },
+      {
+        "id": 102,
+        "name": "Remoto",
+        "color": "64379F",
+        "default": false,
+        "description": ""
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignee": null,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-20T13:02:11Z",
+    "updated_at": "2026-11-20T13:02:11Z",
+    "closed_at": null,
+    "author_association": "NONE",
+    "body": "## Nossa empresa\n\nSomos uma startup de educação.\n\n## Descrição da vaga\n\nVocê vai trabalhar com **React** e TypeScript.\n\n## Como se candidatar\n\nPor favor envie um email para vagas@exemplo.com com seu CV anexado.",
+    "state_reason": null
+  }
+]

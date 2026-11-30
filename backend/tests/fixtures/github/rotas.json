@@ -1,0 +1,6 @@
+{
+  "https://api.github.com/repos/frontendbr/vagas/issues?labels=Est%C3%A1gio&per_page=100&state=open": "frontendbr_estagio.json",
+  "https://api.github.com/repos/frontendbr/vagas/issues?labels=J%C3%BAnior&per_page=100&state=open": "frontendbr_junior.json",
+  "https://api.github.com/repos/backend-br/vagas/issues?labels=Estagi%C3%A1rio&per_page=100&state=open": "backendbr_estagiario.json",
+  "https://api.github.com/repos/backend-br/vagas/issues?labels=J%C3%BAnior&per_page=100&state=open": "backendbr_junior.json"
+}
