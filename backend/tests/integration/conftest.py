@@ -5,6 +5,10 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy.orm import Session
 
+from app.api.deps import COOKIE_SESSAO
+from app.models import Usuario
+from app.services.auth import criar_token
+
 PASTA_BACKEND = Path(__file__).resolve().parents[2]
 
 
@@ -37,3 +41,25 @@ def sessao(banco_migrado, engine_teste):
 @pytest.fixture
 def config_alembic():
     return criar_config_alembic
+
+
+@pytest.fixture
+def criar_usuario(sessao):
+    def _criar(email: str = "ana@exemplo.com", **campos) -> Usuario:
+        usuario = Usuario(email=email, senha_hash="hash-de-teste", **campos)
+        sessao.add(usuario)
+        sessao.flush()
+        return usuario
+
+    return _criar
+
+
+@pytest.fixture
+def api_logada(client, sessao, sobrescrever_db):
+    sobrescrever_db(sessao)
+
+    def _entrar_como(usuario):
+        client.cookies.set(COOKIE_SESSAO, criar_token(usuario.id))
+        return client
+
+    return _entrar_como
