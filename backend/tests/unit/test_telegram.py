@@ -214,3 +214,14 @@ def test_cli_envia(monkeypatch, capsys):
     assert telegram.main(["--chat-id", "42", "olá"]) == 0
     assert enviados == [("42", "olá")]
     assert "enviada" in capsys.readouterr().out
+
+
+def test_token_nao_aparece_no_log_do_httpx(caplog):
+    http = httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json={"ok": True}))
+    )
+
+    with caplog.at_level("INFO"):
+        ClienteTelegram("token-secreto", http=http).enviar(1, "oi")
+
+    assert "token-secreto" not in caplog.text

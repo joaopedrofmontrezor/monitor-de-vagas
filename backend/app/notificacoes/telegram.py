@@ -10,6 +10,7 @@ import httpx
 from app.config import settings
 
 log = logging.getLogger(__name__)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 API_TELEGRAM = "https://api.telegram.org"
 ESPERA_MAXIMA_S = 30

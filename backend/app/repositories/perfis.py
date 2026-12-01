@@ -1,7 +1,7 @@
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Perfil
+from app.models import Perfil, Usuario
 from app.schemas.perfil import PerfilEntrada
 
 
@@ -22,3 +22,12 @@ class PerfilRepository:
         self._sessao.flush()
         self._sessao.refresh(perfil)
         return perfil
+
+    def ativos(self) -> list[tuple[Perfil, Usuario]]:
+        consulta = (
+            select(Perfil, Usuario)
+            .join(Usuario, Usuario.id == Perfil.usuario_id)
+            .where(Perfil.ativo.is_(True), func.cardinality(Perfil.palavras_chave) > 0)
+            .order_by(Perfil.id)
+        )
+        return [(perfil, usuario) for perfil, usuario in self._sessao.execute(consulta)]

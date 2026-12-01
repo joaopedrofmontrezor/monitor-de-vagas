@@ -11,6 +11,7 @@ from app.coletores.base import Coletor
 from app.coletores.registry import INTERVALO_MINIMO_HORAS, RegistroColetores, registro_padrao
 from app.config import settings
 from app.db import SessionLocal
+from app.services.alertas import alertar, enviador_padrao
 from app.services.pipeline import agora_utc, executar_todos, ultima_execucao
 
 log = logging.getLogger("worker")
@@ -61,7 +62,8 @@ def agendar(
 
 
 def _executar(coletor: Coletor) -> None:
-    executar_todos([coletor], SessionLocal)
+    resultados = executar_todos([coletor], SessionLocal)
+    alertar(resultados, SessionLocal, enviador_padrao())
 
 
 def _ultima(nome: str) -> datetime | None:
