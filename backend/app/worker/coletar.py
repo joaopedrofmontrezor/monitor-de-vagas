@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.coletores.registry import RegistroColetores, registro_padrao
 from app.config import settings
 from app.db import SessionLocal
+from app.services.alertas import alertar, enviador_padrao
 from app.services.pipeline import ResultadoColeta, executar_todos
 
 
@@ -44,6 +45,9 @@ def main(
     resultados = executar_todos(coletores, fabrica_sessao)
     for resultado in resultados:
         print(formatar(resultado))
+    if any(r.ids_novos for r in resultados):
+        resumo = alertar(resultados, fabrica_sessao, enviador_padrao())
+        print(f"alertas: {resumo.alertas_novos} novos, {resumo.enviados_telegram} no Telegram")
     return 1 if any(r.erro for r in resultados) else 0
 
 
