@@ -38,6 +38,12 @@ from app.services.normalizacao import (
         ("  florianopolis  ", "Florianópolis - SC"),
         ("SÃO JOSÉ DO RIO PRETO / SP", "São José do Rio Preto - SP"),
         ("Embu-Guaçu, SP", "Embu-Guaçu - SP"),
+        ("São Paulo, Rio de Janeiro", "São Paulo - SP"),
+        ("São Paulo, Rio de Janeiro, Brazil", "São Paulo - SP"),
+        ("São Paulo / Rio de Janeiro", "São Paulo - SP"),
+        ("Rio de Janeiro, São Paulo", "Rio de Janeiro - RJ"),
+        ("Belo Horizonte, São Paulo", "Belo Horizonte - MG"),
+        ("Petrópolis, Rio de Janeiro", "Petrópolis - RJ"),
     ],
 )
 def test_normalizar_cidade(entrada, esperado):

@@ -163,12 +163,13 @@ def normalizar_cidade(local: str | None) -> str | None:
         return None
 
     cidade, *resto = partes
-    if _uf_de(cidade) and normalizar_texto(cidade) not in _CIDADE_POR_NOME:
+    if conhecida := _CIDADE_POR_NOME.get(normalizar_texto(cidade)):
+        return f"{conhecida[0]} - {conhecida[1]}"
+    if _uf_de(cidade):
         return None
 
-    nome, uf_padrao = _CIDADE_POR_NOME.get(normalizar_texto(cidade), (_titulo(cidade), None))
-    uf = next((u for u in map(_uf_de, resto) if u), uf_padrao)
-    return f"{nome} - {uf}" if uf else nome
+    uf = next((u for u in map(_uf_de, resto) if u), None)
+    return f"{_titulo(cidade)} - {uf}" if uf else _titulo(cidade)
 
 
 def e_cidade_conhecida(local: str | None) -> bool:
