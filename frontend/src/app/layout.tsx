@@ -27,6 +27,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/vagas" className="text-slate-700 hover:underline">
                 Vagas
               </Link>
+              <Link href="/painel" className="text-slate-700 hover:underline">
+                Painel
+              </Link>
               {logado ? (
                 <Link href="/perfil" className="text-slate-700 hover:underline">
                   Perfil
