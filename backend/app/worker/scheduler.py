@@ -11,8 +11,10 @@ from app.coletores.base import Coletor
 from app.coletores.registry import INTERVALO_MINIMO_HORAS, RegistroColetores, registro_padrao
 from app.config import settings
 from app.db import SessionLocal
+from app.notificacoes.telegram import ClienteTelegram
 from app.services.alertas import alertar, enviador_padrao
 from app.services.pipeline import agora_utc, executar_todos, ultima_execucao
+from app.services.vinculo_telegram import Vinculador
 
 log = logging.getLogger("worker")
 
@@ -61,6 +63,18 @@ def agendar(
         log.info("%s: a cada %dh, próxima em %s", coletor.nome, horas, quando.isoformat())
 
 
+def agendar_telegram(scheduler: BaseScheduler, rodar: Callable[[], object], segundos: int) -> None:
+    scheduler.add_job(
+        rodar,
+        IntervalTrigger(seconds=max(segundos, 1), timezone=UTC),
+        id="telegram",
+        name="vínculo do telegram",
+        max_instances=1,
+        coalesce=True,
+    )
+    log.info("telegram: lendo as mensagens do bot a cada %ds", max(segundos, 1))
+
+
 def _executar(coletor: Coletor) -> None:
     resultados = executar_todos([coletor], SessionLocal)
     alertar(resultados, SessionLocal, enviador_padrao())
@@ -86,6 +100,11 @@ def main() -> None:
         ultima=_ultima,
         intervalo_sobrescrito=settings.coleta_intervalo_horas,
     )
+    if settings.telegram_bot_token:
+        vinculador = Vinculador(ClienteTelegram(settings.telegram_bot_token), SessionLocal)
+        agendar_telegram(scheduler, vinculador.rodar_uma_vez, settings.telegram_intervalo_segundos)
+    else:
+        log.info("sem TELEGRAM_BOT_TOKEN: o vínculo pelo /start fica desligado")
     if not len(registro):
         log.warning("nenhum coletor registrado; o worker fica no ar sem jobs")
 

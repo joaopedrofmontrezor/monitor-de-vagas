@@ -225,3 +225,39 @@ def test_token_nao_aparece_no_log_do_httpx(caplog):
         ClienteTelegram("token-secreto", http=http).enviar(1, "oi")
 
     assert "token-secreto" not in caplog.text
+
+
+def test_atualizacoes_chama_getupdates_com_o_offset():
+    chamadas = []
+    resposta = httpx.Response(
+        200, json={"ok": True, "result": [{"update_id": 7, "message": {}}, "lixo"]}
+    )
+    cliente, _ = cliente_com([resposta], chamadas)
+
+    assert cliente.atualizacoes(7) == [{"update_id": 7, "message": {}}]
+    assert str(chamadas[0].url) == f"https://api.telegram.org/bot{TOKEN}/getUpdates"
+    assert json.loads(chamadas[0].content) == {
+        "timeout": 0,
+        "allowed_updates": ["message"],
+        "offset": 7,
+    }
+
+
+def test_atualizacoes_sem_offset_e_sem_result():
+    chamadas = []
+    cliente, _ = cliente_com([httpx.Response(200, json={"ok": True})], chamadas)
+
+    assert cliente.atualizacoes() == []
+    assert "offset" not in json.loads(chamadas[0].content)
+
+
+def test_atualizacoes_com_conflito_nao_expoe_o_token():
+    chamadas = []
+    resp = httpx.Response(
+        409, json={"ok": False, "description": "Conflict: terminated by other getUpdates request"}
+    )
+    cliente, _ = cliente_com([resp], chamadas)
+
+    with pytest.raises(ErroTelegram, match="409: Conflict") as exc_info:
+        cliente.atualizacoes()
+    assert TOKEN not in str(exc_info.value)
