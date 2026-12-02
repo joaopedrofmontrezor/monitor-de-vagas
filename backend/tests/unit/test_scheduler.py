@@ -8,6 +8,7 @@ from app.coletores.registry import RegistroColetores
 from app.worker.scheduler import (
     TOLERANCIA_ATRASO_S,
     agendar,
+    agendar_resumo,
     agendar_telegram,
     intervalo_efetivo,
     proxima_execucao,
@@ -131,3 +132,22 @@ def test_agendar_telegram_nunca_abaixo_de_um_segundo():
     agendar_telegram(scheduler, print, 0)
 
     assert scheduler.get_jobs()[0].trigger.interval == timedelta(seconds=1)
+
+
+def test_agendar_resumo_todo_dia_no_horario_de_brasilia():
+    scheduler = BlockingScheduler(timezone=UTC)
+
+    agendar_resumo(scheduler, print, 8)
+
+    (job,) = scheduler.get_jobs()
+    assert job.id == "resumo-email"
+    assert str(job.trigger.timezone) == "America/Sao_Paulo"
+    assert str(job.trigger.fields[5]) == "8"
+    assert str(job.trigger.fields[6]) == "0"
+    proxima = job.trigger.get_next_fire_time(None, datetime(2026, 12, 9, 12, 0, tzinfo=UTC))
+    assert proxima.astimezone(UTC) == datetime(2026, 12, 10, 11, 0, tzinfo=UTC)
+
+
+def test_agendar_resumo_recusa_hora_invalida():
+    with pytest.raises(ValueError, match="RESUMO_HORA=24"):
+        agendar_resumo(BlockingScheduler(timezone=UTC), print, 24)

@@ -17,6 +17,7 @@ class AlertaEnviado(Base):
         DateTime(timezone=True), server_default=func.now(), index=True
     )
     telegram_enviado_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    email_enviado_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     def __repr__(self) -> str:
         return f"<AlertaEnviado usuario={self.usuario_id} vaga={self.vaga_id}>"
