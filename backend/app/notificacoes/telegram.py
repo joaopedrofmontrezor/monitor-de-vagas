@@ -54,7 +54,7 @@ class ClienteTelegram:
     ) -> None:
         if not token:
             raise ValueError("TELEGRAM_BOT_TOKEN vazio: configure o .env (ver README)")
-        self._url = f"{API_TELEGRAM}/bot{token}/sendMessage"
+        self._base = f"{API_TELEGRAM}/bot{token}"
         self._http = http or httpx.Client(timeout=10)
         self._max_tentativas = max_tentativas
         self._dormir = dormir
@@ -66,21 +66,33 @@ class ClienteTelegram:
             "parse_mode": "HTML",
             "link_preview_options": {"is_disabled": True},
         }
-        for tentativa in range(1, self._max_tentativas + 1):
+        self._chamar("sendMessage", corpo)
+
+    def atualizacoes(self, offset: int | None = None) -> list[dict]:
+        corpo: dict = {"timeout": 0, "allowed_updates": ["message"]}
+        if offset is not None:
+            corpo["offset"] = offset
+        resultado = self._chamar("getUpdates", corpo).get("result")
+        return [u for u in resultado if isinstance(u, dict)] if isinstance(resultado, list) else []
+
+    def _chamar(self, metodo: str, corpo: dict) -> dict:
+        tentativa = 0
+        while True:
+            tentativa += 1
             try:
-                resp = self._http.post(self._url, json=corpo)
+                resp = self._http.post(f"{self._base}/{metodo}", json=corpo)
             except httpx.HTTPError as exc:
                 raise ErroTelegram(
                     f"falha de rede ao falar com o Telegram ({type(exc).__name__})"
                 ) from None
 
-            if resp.status_code == 200:
-                return
-
             dados = _json_ou_vazio(resp)
+            if resp.status_code == 200:
+                return dados
+
             descricao = dados.get("description", "sem descrição")
             pode_repetir = resp.status_code == 429 or resp.status_code >= 500
-            if not pode_repetir or tentativa == self._max_tentativas:
+            if not pode_repetir or tentativa >= self._max_tentativas:
                 raise ErroTelegram(f"Telegram respondeu {resp.status_code}: {descricao}")
 
             espera = float(dados.get("parameters", {}).get("retry_after", 2**tentativa))

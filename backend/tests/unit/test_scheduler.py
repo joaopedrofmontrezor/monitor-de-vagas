@@ -8,6 +8,7 @@ from app.coletores.registry import RegistroColetores
 from app.worker.scheduler import (
     TOLERANCIA_ATRASO_S,
     agendar,
+    agendar_telegram,
     intervalo_efetivo,
     proxima_execucao,
 )
@@ -108,3 +109,25 @@ def test_agendar_sem_coletores_nao_cria_jobs():
     agendar(scheduler, RegistroColetores(), executar=print, ultima=lambda nome: None)
 
     assert scheduler.get_jobs() == []
+
+
+def test_agendar_telegram_cria_o_job_de_polling():
+    scheduler = BlockingScheduler(timezone=UTC)
+    chamadas = []
+
+    agendar_telegram(scheduler, lambda: chamadas.append(1), 5)
+
+    (job,) = scheduler.get_jobs()
+    assert job.id == "telegram"
+    assert job.trigger.interval == timedelta(seconds=5)
+    assert job.max_instances == 1
+    job.func()
+    assert chamadas == [1]
+
+
+def test_agendar_telegram_nunca_abaixo_de_um_segundo():
+    scheduler = BlockingScheduler(timezone=UTC)
+
+    agendar_telegram(scheduler, print, 0)
+
+    assert scheduler.get_jobs()[0].trigger.interval == timedelta(seconds=1)

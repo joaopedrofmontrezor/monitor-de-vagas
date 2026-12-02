@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://monitor:monitor@localhost:5432/monitor_vagas"
 
     telegram_bot_token: str = ""
+    telegram_bot_usuario: str = ""
+    telegram_intervalo_segundos: int = 5
 
     jwt_segredo: str = ""
     sessao_horas: int = 24
