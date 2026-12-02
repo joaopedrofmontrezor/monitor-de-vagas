@@ -11,6 +11,20 @@ export function CarregandoVagas() {
   );
 }
 
+export function CarregandoPainel() {
+  return (
+    <div role="status" aria-live="polite" className="space-y-3">
+      <span className="sr-only">Carregando o painel...</span>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-24 animate-pulse rounded-lg bg-slate-200" />
+        ))}
+      </div>
+      <div className="h-72 animate-pulse rounded-lg bg-slate-200" />
+    </div>
+  );
+}
+
 type PropsVazio = {
   comFiltro: boolean;
 };
@@ -37,14 +51,19 @@ export function EstadoVazio({ comFiltro }: PropsVazio) {
 }
 
 type PropsErro = {
+  titulo?: string;
   mensagem: string;
   tentarDeNovo?: () => void;
 };
 
-export function EstadoErro({ mensagem, tentarDeNovo }: PropsErro) {
+export function EstadoErro({
+  titulo = "Não deu para carregar as vagas.",
+  mensagem,
+  tentarDeNovo,
+}: PropsErro) {
   return (
     <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
-      <p className="font-medium text-red-800">Não deu para carregar as vagas.</p>
+      <p className="font-medium text-red-800">{titulo}</p>
       <p className="mt-1 text-sm text-red-700">{mensagem}</p>
       {tentarDeNovo && (
         <button

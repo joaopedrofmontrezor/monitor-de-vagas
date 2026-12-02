@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatarData, formatarTotal, rotuloDoTipo } from "@/lib/formatar";
+import { formatarData, formatarDataHora, formatarTotal, rotuloDoTipo } from "@/lib/formatar";
 
 describe("formatarData", () => {
   it("formata no fuso de São Paulo", () => {
@@ -28,5 +28,16 @@ describe("rotuloDoTipo", () => {
     expect(rotuloDoTipo("junior")).toBe("Júnior");
     expect(rotuloDoTipo("edital")).toBe("Edital");
     expect(rotuloDoTipo("outro")).toBeNull();
+  });
+});
+
+describe("formatarDataHora", () => {
+  it("usa o horário de Brasília", () => {
+    expect(formatarDataHora("2026-12-08T17:30:00Z")).toBe("08/12/2026 às 14:30");
+  });
+
+  it("vazio ou inválido vira null", () => {
+    expect(formatarDataHora(null)).toBeNull();
+    expect(formatarDataHora("ontem")).toBeNull();
   });
 });
