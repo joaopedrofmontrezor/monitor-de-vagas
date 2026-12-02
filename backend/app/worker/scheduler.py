@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 
 from apscheduler.schedulers.base import BaseScheduler
 from apscheduler.schedulers.blocking import BlockingScheduler
+from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.interval import IntervalTrigger
 
 from app.coletores.base import Coletor
@@ -14,11 +15,14 @@ from app.db import SessionLocal
 from app.notificacoes.telegram import ClienteTelegram
 from app.services.alertas import alertar, enviador_padrao
 from app.services.pipeline import agora_utc, executar_todos, ultima_execucao
+from app.services.resumo import enviador_padrao as enviador_de_email
+from app.services.resumo import rodar_resumo
 from app.services.vinculo_telegram import Vinculador
 
 log = logging.getLogger("worker")
 
 TOLERANCIA_ATRASO_S = 3600
+FUSO_DO_RESUMO = "America/Sao_Paulo"
 
 
 def intervalo_efetivo(coletor: Coletor, sobrescrito: int | None) -> int:
@@ -75,6 +79,21 @@ def agendar_telegram(scheduler: BaseScheduler, rodar: Callable[[], object], segu
     log.info("telegram: lendo as mensagens do bot a cada %ds", max(segundos, 1))
 
 
+def agendar_resumo(scheduler: BaseScheduler, rodar: Callable[[], object], hora: int) -> None:
+    if not 0 <= hora <= 23:
+        raise ValueError(f"RESUMO_HORA={hora}; use uma hora de 0 a 23")
+    scheduler.add_job(
+        rodar,
+        CronTrigger(hour=hora, minute=0, timezone=FUSO_DO_RESUMO),
+        id="resumo-email",
+        name="resumo diário por e-mail",
+        max_instances=1,
+        coalesce=True,
+        misfire_grace_time=TOLERANCIA_ATRASO_S,
+    )
+    log.info("resumo por e-mail: todo dia às %02dh (horário de Brasília)", hora)
+
+
 def _executar(coletor: Coletor) -> None:
     resultados = executar_todos([coletor], SessionLocal)
     alertar(resultados, SessionLocal, enviador_padrao())
@@ -105,6 +124,11 @@ def main() -> None:
         agendar_telegram(scheduler, vinculador.rodar_uma_vez, settings.telegram_intervalo_segundos)
     else:
         log.info("sem TELEGRAM_BOT_TOKEN: o vínculo pelo /start fica desligado")
+    enviar_email = enviador_de_email()
+    if enviar_email is not None:
+        agendar_resumo(
+            scheduler, lambda: rodar_resumo(SessionLocal, enviar_email), settings.resumo_hora
+        )
     if not len(registro):
         log.warning("nenhum coletor registrado; o worker fica no ar sem jobs")
 

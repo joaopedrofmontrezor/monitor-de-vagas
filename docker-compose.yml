@@ -1,5 +1,4 @@
 # Ambiente local completo: `make up` (ou `docker compose up -d --build`).
-# O `mailpit` entra na issue #20.
 
 x-backend: &backend
   build: ./backend
@@ -10,6 +9,10 @@ x-backend: &backend
     # No Windows, mudanças em arquivos montados nem sempre chegam ao container;
     # polling garante que o --reload percebe a alteração.
     WATCHFILES_FORCE_POLLING: "true"
+    # E-mails saem para o Mailpit (issue #20): nada chega a uma caixa de verdade.
+    # Veja as mensagens em http://localhost:8025.
+    SMTP_HOST: mailpit
+    SMTP_PORTA: "1025"
   volumes:
     - ./backend:/app
   depends_on:
@@ -44,6 +47,14 @@ services:
   worker:
     <<: *backend
     command: python -m app.worker.scheduler
+
+  mailpit:
+    # Servidor SMTP falso com caixa de entrada na web, só para o ambiente local.
+    image: axllent/mailpit:v1.34
+    ports:
+      - "${MAILPIT_PORTA:-8025}:8025"
+      # SMTP aberto no Windows só para quem roda o worker fora do Docker.
+      - "${MAILPIT_SMTP_PORTA:-1025}:1025"
 
   frontend:
     build: ./frontend

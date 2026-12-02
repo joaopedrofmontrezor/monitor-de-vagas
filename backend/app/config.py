@@ -16,6 +16,15 @@ class Settings(BaseSettings):
     telegram_bot_usuario: str = ""
     telegram_intervalo_segundos: int = 5
 
+    smtp_host: str = ""
+    smtp_porta: int = 1025
+    smtp_usuario: str = ""
+    smtp_senha: str = ""
+    smtp_starttls: bool = False
+    email_remetente: str = "Monitor de Vagas <alertas@monitor-de-vagas.local>"
+    resumo_hora: int = 8
+    site_url: str = "http://localhost:3000"
+
     jwt_segredo: str = ""
     sessao_horas: int = 24
 

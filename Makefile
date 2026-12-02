@@ -1,7 +1,7 @@
 # Atalhos do dia a dia. No Windows: winget install ezwinports.make
 # Sem make, rode o comando da direita direto no PowerShell (tabela no README).
 
-.PHONY: up down logs ps test lint format migrate migration coletar psql
+.PHONY: up down logs ps test lint format migrate migration coletar resumo psql
 
 up:  ## sobe db, api, worker e frontend
 	docker compose up -d --build
@@ -34,6 +34,9 @@ migration:  ## gera migration a partir dos models. Uso: make migration m="adicio
 
 coletar:  ## roda o pipeline uma vez, na hora. Só um coletor: make coletar c=greenhouse
 	docker compose run --rm worker python -m app.worker.coletar $(c)
+
+resumo:  ## manda agora o e-mail de resumo das últimas 24 h (veja em http://localhost:8025)
+	docker compose run --rm worker python -m app.worker.resumo
 
 psql:  ## abre o psql dentro do container do banco
 	docker compose exec db psql -U monitor -d monitor_vagas
