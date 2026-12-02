@@ -146,8 +146,53 @@ jobs:
       - name: docker build do frontend
         run: docker build --tag monitor-de-vagas-frontend:ci frontend
 
+  # Teste de fumaça (issue #21): banco e API pelo compose, front com `next build` +
+  # `next start` (o Playwright sobe o front sozinho) e um navegador de verdade.
+  # Roda quando muda o front, o back ou a infra, porque os três quebram o fluxo.
+  e2e:
+    needs: mudancas
+    if: >-
+      needs.mudancas.outputs.frontend == 'true' ||
+      needs.mudancas.outputs.backend == 'true' ||
+      needs.mudancas.outputs.infra == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: cp .env.example .env
+      - name: sobe o banco e a API (compose)
+        run: docker compose up -d --build --wait db api
+      - name: migrations
+        run: docker compose exec -T api alembic upgrade head
+      - name: semeia uma vaga conhecida
+        run: docker compose exec -T db psql -U monitor -d monitor_vagas -v ON_ERROR_STOP=1 < frontend/e2e/semente.sql
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: playwright
+        run: npm run e2e
+        working-directory: frontend
+      # Em caso de falha: print, trace (abra em trace.playwright.dev) e log da API.
+      - name: log da API
+        if: failure()
+        run: docker compose logs api
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-falha
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 7
+
   ci-ok:
-    needs: [mudancas, backend, frontend, scripts, infra]
+    needs: [mudancas, backend, frontend, scripts, infra, e2e]
     if: always()
     runs-on: ubuntu-latest
     steps:

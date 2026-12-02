@@ -16,6 +16,10 @@ node_modules/
 .next/
 coverage/
 *.tsbuildinfo
+# relatórios do Playwright (issue #21)
+playwright-report/
+test-results/
+blob-report/
 # gerado pelo `next dev`/`next build` (e tem comentário, que a regra do time proíbe)
 next-env.d.ts
 
