@@ -5,8 +5,6 @@ horários agendados, guarda sem duplicatas, cruza com o perfil de cada usuário 
 pelo Telegram (na hora) e por e-mail (um resumo por dia). Um painel mostra quantas
 vagas chegam por dia, por área, por tipo e por fonte.
 
-![Demonstração: cadastro, perfil, conexão com o Telegram, lista de vagas e painel](docs/img/demo.gif)
-
 > **Status:** MVP pronto (Sprint 2 de 2). Próximo passo: deploy (Vercel + Render).
 
 ## O que ele faz
