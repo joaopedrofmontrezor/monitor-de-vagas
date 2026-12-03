@@ -79,9 +79,9 @@ viram alerta para quem escolhe "Júnior" no perfil: júnior nunca chega como est
 
 Números do banco do João no dia da gravação do GIF:
 
-| Data  |   Vagas | Estágio | Júnior | Usuários | Alertas | Coletas sem erro |
-|----------|---|---|--------|---|---|---|
-|2026-12-02| 65|      28|        37|      1 |       0 |        11|
+| Data | Vagas | Estágio | Júnior | Usuários | Alertas | Coletas sem erro |
+|---|---|---|---|---|---|---|
+| 2026-12-02 | 65 | 28 | 37 | 1 | 0 | 11 |
 
 ```sql
 SELECT tipo, count(*) FROM vagas GROUP BY tipo;

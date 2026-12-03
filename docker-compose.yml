@@ -43,6 +43,9 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
+      # No Windows, logo depois de um `--build`, a API pode levar mais de 1 min para
+      # subir. Falhas dentro deste prazo não contam (QA da rodada 5).
+      start_period: 90s
 
   worker:
     <<: *backend

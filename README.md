@@ -255,6 +255,14 @@ roda em todo PR que mexe no front, no back ou na infra.
 - **Erro 500 ou "column ... does not exist" depois de puxar a `main`**: faltam
   migrations. Rode `docker compose up -d --build` e
   `docker compose run --rm api alembic upgrade head`.
+- **`Module not found: Can't resolve 'recharts'` (ou outra biblioteca) no front do
+  Docker** depois de puxar a `main`: o `node_modules` do container fica num volume
+  que o `--build` reaproveita. Recrie o front com volumes novos:
+  `docker compose up -d --build --renew-anon-volumes frontend`. Quem roda o front com
+  `npm run dev` só precisa de `npm ci` dentro de `frontend`.
+- **`dependency failed to start: container ... api ... is unhealthy`**: a API demorou
+  para subir. Veja `docker compose logs api --tail 40`; se terminar em
+  `Application startup complete.`, rode `docker compose up -d` de novo.
 - **O bot não responde ao `/start`**: confira `docker compose logs worker`. Sem
   `TELEGRAM_BOT_TOKEN` o vínculo fica desligado; `409 Conflict` quer dizer que outro
   worker está lendo o mesmo bot.
