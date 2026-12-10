@@ -17,7 +17,9 @@ pytestmark = pytest.mark.integracao
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 ROTAS_GITHUB = {
     (urlsplit(url).path, tuple(sorted(parse_qsl(urlsplit(url).query)))): arquivo
-    for url, arquivo in json.loads((FIXTURES / "github" / "rotas.json").read_text()).items()
+    for url, arquivo in json.loads(
+        (FIXTURES / "github" / "rotas.json").read_text(encoding="utf-8")
+    ).items()
 }
 
 
@@ -25,7 +27,9 @@ def servidor(request: httpx.Request) -> httpx.Response:
     if request.url.host == "api.github.com":
         chave = (request.url.path, tuple(sorted(parse_qsl(request.url.query.decode()))))
         return httpx.Response(200, content=(FIXTURES / "github" / ROTAS_GITHUB[chave]).read_bytes())
-    lista = json.loads((FIXTURES / "greenhouse" / "btgpactual_jobs.json").read_text())
+    lista = json.loads(
+        (FIXTURES / "greenhouse" / "btgpactual_jobs.json").read_text(encoding="utf-8")
+    )
     if request.url.path.endswith("/jobs"):
         return httpx.Response(200, json=lista)
     id_vaga = int(request.url.path.rsplit("/", 1)[1])

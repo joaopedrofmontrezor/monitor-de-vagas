@@ -32,6 +32,7 @@ LABELS: dict[str, tuple[str, str]] = {
 MILESTONES: dict[str, str] = {
     "Sprint 1": "2026-12-04",
     "Sprint 2": "2026-12-11",
+    "Sprint 3": "2026-12-18",
 }
 
 RESPONSAVEIS_VALIDOS = {"joao", "vinicius", "lucas"}

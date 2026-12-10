@@ -59,9 +59,12 @@ describe("FormularioPerfil", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Salvar perfil" }));
 
-    const cidade = await screen.findByLabelText("Cidade");
-    await vi.waitFor(() => expect(cidade).toHaveAttribute("aria-invalid", "true"));
-    expect(cidade).toHaveAccessibleDescription(/A cidade pode ter até 120 caracteres./);
+    await vi.waitFor(() =>
+      expect(screen.getByLabelText("Cidade")).toHaveAttribute("aria-invalid", "true"),
+    );
+    expect(screen.getByLabelText("Cidade")).toHaveAccessibleDescription(
+      /A cidade pode ter até 120 caracteres./,
+    );
     expect(screen.getByLabelText("Palavras-chave")).not.toHaveAttribute("aria-invalid");
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });

@@ -124,9 +124,11 @@ def test_numero_da_url(url, esperado):
 
 def test_backlog_real_e_valido_e_equilibrado():
     issues = carregar_backlog()
-    assert [i.numero for i in issues] == list(range(1, 26))
+    assert [i.numero for i in issues] == list(range(1, 35))
 
     resumo = pontos_por_pessoa(issues)
-    for sprint, pessoas in resumo.items():
+    assert set(resumo["Sprint 3"]) == {"joao"}
+    for sprint in ("Sprint 1", "Sprint 2"):
+        pessoas = resumo[sprint]
         assert set(pessoas) == {"joao", "vinicius", "lucas"}, sprint
         assert max(pessoas.values()) - min(pessoas.values()) <= 1, (sprint, pessoas)
