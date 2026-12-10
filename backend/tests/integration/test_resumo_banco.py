@@ -153,7 +153,7 @@ def test_erro_no_banco_nao_derruba_o_worker(caplog):
 def test_cli_manda_na_hora(sessao, cenario, capsys, monkeypatch):
     usuario, alerta = cenario
     alerta(usuario(), horas_atras=0)
-    monkeypatch.setattr(resumo, "agora_utc", lambda: datetime.now(UTC))
+    monkeypatch.setattr(resumo, "agora_utc", lambda: AGORA)
     caixa = Caixa()
 
     codigo = cli.main([], fabrica_sessao=lambda: nullcontext(sessao), enviar=caixa)
@@ -171,9 +171,10 @@ def test_cli_sem_smtp_avisa(monkeypatch, capsys):
     assert "SMTP_HOST" in capsys.readouterr().out
 
 
-def test_cli_com_falha_sai_com_1(sessao, cenario, capsys):
+def test_cli_com_falha_sai_com_1(sessao, cenario, capsys, monkeypatch):
     usuario, alerta = cenario
     alerta(usuario(), horas_atras=0)
+    monkeypatch.setattr(resumo, "agora_utc", lambda: AGORA)
 
     codigo = cli.main(
         [], fabrica_sessao=lambda: nullcontext(sessao), enviar=Caixa({"ana@exemplo.com"})
