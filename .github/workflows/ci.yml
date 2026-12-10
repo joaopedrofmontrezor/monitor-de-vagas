@@ -38,6 +38,7 @@ jobs:
             backend:
               - 'backend/**'
               - 'scripts/ci/**'
+              - 'render.yaml'
               - '.github/workflows/ci.yml'
             frontend:
               - 'frontend/**'

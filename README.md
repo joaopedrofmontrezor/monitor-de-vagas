@@ -5,7 +5,8 @@ horários agendados, guarda sem duplicatas, cruza com o perfil de cada usuário 
 pelo Telegram (na hora) e por e-mail (um resumo por dia). Um painel mostra quantas
 vagas chegam por dia, por área, por tipo e por fonte.
 
-> **Status:** MVP pronto (Sprint 2 de 2). Próximo passo: deploy (Vercel + Render).
+> **Status:** MVP pronto (Sprints 1 e 2) e pronto para deploy: front na Vercel e API,
+> worker e banco no Render. O passo a passo está em [`docs/deploy.md`](docs/deploy.md).
 
 ## O que ele faz
 
@@ -46,6 +47,7 @@ do banco estão em [`docs/arquitetura.md`](docs/arquitetura.md).
 | Banco | PostgreSQL, SQLAlchemy, Alembic |
 | Testes | pytest (com Postgres de verdade), Vitest, Playwright (E2E) |
 | Infra | Docker Compose, GitHub Actions (um workflow com um job por pasta) |
+| Deploy | Vercel (front), Render (API, worker e Postgres, via `render.yaml`) |
 
 ### Decisões de arquitetura (ADRs)
 
@@ -60,6 +62,7 @@ do banco estão em [`docs/arquitetura.md`](docs/arquitetura.md).
 | [0007](docs/adr/0007-perfil-e-matching.md) | Perfil e matching por regras |
 | [0008](docs/adr/0008-vinculo-do-telegram.md) | Vínculo do Telegram por código |
 | [0009](docs/adr/0009-resumo-diario-por-email.md) | Resumo diário por e-mail |
+| [0010](docs/adr/0010-deploy.md) | Deploy na Vercel e no Render |
 
 ## Como rodar localmente
 
@@ -274,7 +277,8 @@ roda em todo PR que mexe no front, no back ou na infra.
 backend/       API, worker, coletores, notificações e testes (Python)
 frontend/      site em Next.js (src/app, src/components, src/lib) e e2e/ (Playwright)
 docs/adr/      decisões de arquitetura
-docs/          arquitetura.md (diagramas) e metricas.md (números medidos)
+docs/          arquitetura.md (diagramas), metricas.md (números medidos) e deploy.md
+render.yaml    Blueprint do Render (API, worker e banco)
 scripts/       importador do backlog e checagem do CI (sem comentários nos .py)
 ```
 
