@@ -30,6 +30,7 @@ dev = [
     "pytest>=9.2",
     "pytest-cov>=7.1",
     "httpx2>=2.16",  # cliente que o TestClient do Starlette recomenda
+    "pyyaml>=6",  # lê o render.yaml no teste do Blueprint (issue #68)
     "ruff==0.17.6",  # mesma versão do .pre-commit-config.yaml
 ]
 

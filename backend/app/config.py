@@ -1,6 +1,17 @@
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DRIVER_DO_BANCO = "postgresql+psycopg"
+ESQUEMAS_SEM_DRIVER = ("postgres://", "postgresql://")
+
+
+def com_driver_psycopg(url: str) -> str:
+    for esquema in ESQUEMAS_SEM_DRIVER:
+        if url.startswith(esquema):
+            return f"{DRIVER_DO_BANCO}://{url.removeprefix(esquema)}"
+    return url
 
 
 class Settings(BaseSettings):
@@ -32,6 +43,11 @@ class Settings(BaseSettings):
 
     greenhouse_empresas: str = ""
     greenhouse_incluir_junior: bool = False
+
+    @field_validator("database_url")
+    @classmethod
+    def _usar_psycopg(cls, valor: str) -> str:
+        return com_driver_psycopg(valor)
 
 
 @lru_cache
